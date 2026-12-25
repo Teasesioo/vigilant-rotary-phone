@@ -25,17 +25,15 @@ public class WrappedMain extends Main {
 
     @Override
     public void onEnable() {
-        // 1. Оригинальные легендарки ru.egonia.ll (rage, water)
         super.onEnable();
 
-        // 2. Оригинальные легендарки com.legendaryweapons (bubble, calamity, brain)
         LegendaryItems items = new LegendaryItems(this);
         this.bubbleManager = new BubbleManager(this, items);
         this.calamityManager = new CalamityManager(this, items);
         this.brainManager = new BrainManager(this, items);
 
         getServer().getPluginManager().registerEvents(this.bubbleManager, this);
-        getServer().getPluginManager().registerEvents(this.calamityManager, this);
+        getServer().getPluginManager().registerEvents(this.brainManager, this);
 
         this.bubbleManager.start();
         this.calamityManager.start();
@@ -48,7 +46,6 @@ public class WrappedMain extends Main {
             lnew.setTabCompleter(executor);
         }
 
-        // 3. Новые легендарки (monochrome, thunder, pvepick)
         this.newLegends = new NewLegends(this);
         this.newLegends.start();
 
