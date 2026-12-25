@@ -36,7 +36,6 @@ public class WrappedMain extends Main {
 
         getServer().getPluginManager().registerEvents(this.bubbleManager, this);
         getServer().getPluginManager().registerEvents(this.calamityManager, this);
-        getServer().getPluginManager().registerEvents(this.brainManager, this);
 
         this.bubbleManager.start();
         this.calamityManager.start();
