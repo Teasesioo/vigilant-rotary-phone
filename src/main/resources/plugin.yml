@@ -1,0 +1,30 @@
+name: llEgonia
+version: '1.3.0'
+softdepend: [WorldGuard]
+main: ru.egonia.ll.WrappedMain
+api-version: '1.21.11'
+description: Плагин с легендарным оружием (Тянучий пузырь, Бедствие, Мозг) и командой /lnewweapon
+author: LegendaryWeapons
+
+commands:
+  ll:
+    description: Выдача легендарок (rage, water, monochrome, thunder, pvepick)
+    usage: /ll [give <rage|water|monochrome|thunder|pvepick> [игрок] | list | reload]
+    permission: egolegends.admin
+  llreload:
+    description: Перезагрузить конфиг llEgonia
+    usage: /llreload
+    permission: legendaryweapons.admin
+  lnewweapon:
+    description: Выдача легендарного оружия
+    usage: /lnewweapon <bubble|calamity|brain|list> [игрок]
+    permission: legendaryweapons.admin
+    permission-message: "§cУ вас нет прав для использования этой команды."
+
+permissions:
+  egolegends.admin:
+    description: Выдача легендарок
+    default: op
+  legendaryweapons.admin:
+    description: Доступ к команде /lnewweapon для выдачи легендарного оружия
+    default: op

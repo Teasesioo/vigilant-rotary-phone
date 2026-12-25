@@ -1,0 +1,11 @@
+{
+  "tears_before_bedtime": {
+    "subtitle": "Monochrome",
+    "sounds": [
+      {
+        "name": "monochrome:tears_before_bedtime",
+        "stream": true
+      }
+    ]
+  }
+}

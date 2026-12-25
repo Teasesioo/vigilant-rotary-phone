@@ -1,0 +1,155 @@
+# ============ llEgonia: настройки ============
+# После изменений: /llreload
+# Урон в очках здоровья: 2 = 1 сердце (до учёта брони).
+
+# Тянучий пузырь
+bubble:
+  explosion-power: 5.0          # сила взрыва (влияет на радиус и разрушение блоков)
+  damage-multiplier: 1.0        # множитель только урона (0 = без урона)
+  cooldown-seconds: 25          # перезарядка запуска
+  boost-cooldown-seconds: 50    # перезарядка ускорения
+  speed: 0.12                   # скорость, блоков за тик
+  boost-speed: 0.24             # скорость после ускорения
+  lifetime-seconds: 30          # сколько живёт пузырь
+  target-range: 64              # дальность поиска цели
+
+# Бедствие
+calamity:
+  radius: 45                    # радиус действия, блоков
+  min-damage: 2.0               # урон на краю радиуса
+  max-damage: 18.0              # урон вплотную
+  interval-far-seconds: 5.0     # пауза между несчастьями на краю радиуса
+  interval-close-seconds: 1.8   # пауза вплотную
+
+# Мозг
+brain:
+  drop-on-body-death: true      # при смерти тела игрок снова становится мозгом
+  arrows-kill: true             # мозг можно убить стрелой
+  arrow-hits: 1                 # сколько попаданий нужно
+
+# ============ Ярость и Повелитель воды ============
+# Все длительности и перезарядки в секундах, радиусы в блоках, урон в HP (2 HP = 1 сердце).
+# Звук: "ключ громкость высота". Пустая строка отключает звук.
+general:
+  # Пока действует одна способность, вторую использовать нельзя
+  block-while-active: true
+  # Минимальная пауза между любыми активациями (анти-спам), в тиках
+  global-delay-ticks: 10
+  # Показывать перезарядки над хотбаром, пока легендарка в руке
+  actionbar: true
+
+rage:
+  material: RED_DYE
+  # Модель из ресурспака, например "myserver:rage". Пусто = обычная
+  item-model: ""
+  # Стирание будущего: цели сразу переносятся туда, куда двигались
+  time-stop:
+    enabled: true
+    radius: 10.0
+    erase-seconds: 3
+    max-distance: 12
+    cooldown: 15
+  strike:
+    enabled: true
+    radius: 6.0
+    damage: 9.0
+    launch-height: 3.0
+    cooldown: 30
+    # Внутри этого радиуса удар смертелен (спасает только тотем)
+    lethal-radius: 2.0
+    # Суммарный износ брони внутри смертельного радиуса
+    armor-damage: 90
+    particles: 120
+    sound-start: "entity.warden.sonic_charge 1.5 1.2"
+    sound-impact: "entity.warden.sonic_boom 2.0 0.8"
+    sound-end: "entity.lightning_bolt.thunder 1.0 1.6"
+  aura:
+    enabled: true
+    interval-ticks: 3
+    red: 6
+    white: 4
+    pink: 2
+
+water:
+  material: TIDE_ARMOR_TRIM_SMITHING_TEMPLATE
+  item-model: ""
+  passive:
+    enabled: true
+    # Уровень Силы (4 = Сила IV)
+    strength-level: 4
+    particles: 3
+  whirlpool:
+    enabled: true
+    radius: 8.0
+    duration: 2.0
+    # Скорость притяжения, блоков за тик
+    pull-speed: 0.45
+    cooldown: 25
+    particles: 40
+    sound-start: "block.bubble_column.whirlpool_ambient 2.0 1.0"
+    sound-tick: "block.bubble_column.whirlpool_inside 1.0 1.2"
+    sound-end: "entity.generic.splash 1.0 0.8"
+  beam:
+    enabled: true
+    range: 8.0
+    # Дальность отталкивания в блоках
+    knockback: 14.0
+    damage: 0.0
+    cooldown: 30
+    particles: 8
+    sound-shoot: "item.trident.riptide_2 1.5 1.2"
+    sound-hit: "entity.player.splash.high_speed 1.5 1.0"
+    sound-end: "block.water.ambient 1.0 1.4"
+
+# ============ Монохром, Гром и Пве кирка ============
+monochrome:
+  material: WHITE_DYE
+  item-model: ""
+  rmb:
+    grayscale-seconds: 35
+    weakness-level: 2
+    weakness-seconds: 20
+    cooldown-seconds: 50
+    sound: "monochrome:tears_before_bedtime"
+    sound-volume: 1.5
+    sound-pitch: 1.0
+    fallback-sound: ""
+  shift-rmb:
+    shake-seconds: 5
+    grayscale-seconds: 10
+    strength-level: 2
+    speed-level: 2
+    resistance-level: 3
+    heart-hit-radius: 1.1
+    heart-break-cooldown-seconds: 60
+  visual:
+    use-darkness-fallback: true
+    grayscale-title-char: ""
+
+thunder:
+  material: COPPER_SWORD
+  item-model: ""
+  rmb:
+    radius: 15.0
+    damage: 5.5
+    cooldown-seconds: 20
+  shift-rmb:
+    haste-level: 4
+    haste-seconds: 15
+    cooldown-seconds: 35
+
+pvepick:
+  material: COPPER_PICKAXE
+  item-model: ""
+  unbreakable: true
+  efficiency-level: 6
+  fortune-level: 3
+  rmb:
+    autosmelt-seconds: 120
+    cooldown-seconds: 20
+  shift-rmb:
+    haste-level: 3
+    haste-seconds: 120
+    regeneration-level: 2
+    regeneration-seconds: 120
+    cooldown-seconds: 165
